@@ -1,0 +1,66 @@
+
+name: Wiremit CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: wiremit
+          POSTGRES_USER: wiremit_user
+          POSTGRES_PASSWORD: wiremit_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U wiremit_user -d wiremit"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_NAME: wiremit
+      DB_USER: wiremit_user
+      DB_PASSWORD: wiremit_test_password
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Create database schema
+        run: psql -h "$DB_HOST" -U "$DB_USER" -d "$DB_NAME" -f database/schema.sql
+        env:
+          PGPASSWORD: ${{ env.DB_PASSWORD }}
+
+      - name: Load sample data
+        run: psql -h "$DB_HOST" -U "$DB_USER" -d "$DB_NAME" -f database/seed.sql
+        env:
+          PGPASSWORD: ${{ env.DB_PASSWORD }}
+
+      - name: Run automated tests
+        run: npm test

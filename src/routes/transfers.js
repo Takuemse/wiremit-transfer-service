@@ -119,7 +119,7 @@ router.post("/", async (req, res) => {
     }
 });
 
-export default router;
+
 
 
 router.get("/:id", async (req, res) => {

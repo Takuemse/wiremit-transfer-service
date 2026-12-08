@@ -20,5 +20,23 @@ services:
       timeout: 5s
       retries: 10
 
+  api:
+    build: .
+    container_name: wiremit-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_HOST: database
+      DB_PORT: 5432
+      DB_NAME: wiremit
+      DB_USER: wiremit_user
+      DB_PASSWORD: ${DB_PASSWORD:-wiremit_local_password}
+    ports:
+      - "3000:3000"
+    depends_on:
+      database:
+        condition: service_healthy
+
 volumes:
   wiremit_postgres_data:
