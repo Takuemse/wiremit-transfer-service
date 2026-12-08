@@ -53,37 +53,57 @@ A recipient must belong to the customer making the transfer. New transfers are s
 - **Containers:** Docker and Docker Compose
 - **Continuous Integration:** GitHub Actions
 
+
+### Engineering Focus
+
+My primary focus for this practical was **Backend Engineering**, supported by Database Engineering and DevOps.
+
+I chose this focus because I wanted to demonstrate my ability to build a reliable backend service that handles transfer-related business rules, validates requests, manages data correctly and exposes functionality through a REST API.
+
+My work focused on three areas:
+
+- **Backend Engineering:** Implementing REST API endpoints, validating transfer requests, enforcing recipient ownership, calculating transaction fees and handling transfer cancellation.
+- **Database Engineering:** Designing the PostgreSQL schema, establishing relationships and constraints, inserting sample data and writing SQL reporting queries.
+- **DevOps:** Containerising the application with Docker, configuring Docker Compose and setting up GitHub Actions to run automated tests.
+
+I prioritised functionality, data integrity and automated testing over building a frontend because the core transfer service was the main requirement of the practical.
+
+This allowed me to concentrate on delivering a working, testable and reproducible backend solution while establishing a foundation for future improvements.
+
+
 ## 4. Project Structure
 
 ```text
+
 wiremit-transfer-service/
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-├── database/
-│   ├── queries.sql
-│   ├── schema.sql
-│   └── seed.sql
-├── src/
-│   ├── config/
-│   │   └── database.js
-│   ├── routes/
-│   │   ├── customers.js
-│   │   ├── health.js
-│   │   └── transfers.js
-│   ├── services/
-│   │   └── fee-calculator.js
-│   ├── app.js
-│   └── server.js
-├── tests/
-│   ├── api.test.js
-│   └── fee-calculator.test.js
-├── .env.example
-├── .gitignore
-├── Dockerfile
-├── docker-compose.yml
-├── package.json
-└── package-lock.json
+|-- .github/
+|   `-- workflows/
+|       `-- ci.yml
+|-- database/
+|   |-- queries.sql
+|   |-- schema.sql
+|   `-- seed.sql
+|-- src/
+|   |-- config/
+|   |   `-- database.js
+|   |-- routes/
+|   |   |-- customers.js
+|   |   |-- health.js
+|   |   `-- transfers.js
+|   |-- services/
+|   |   `-- fee-calculator.js
+|   |-- app.js
+|   `-- server.js
+|-- tests/
+|   |-- api.test.js
+|   `-- fee-calculator.test.js
+|-- .env.example
+|-- .gitignore
+|-- Dockerfile
+|-- docker-compose.yml
+|-- package.json
+`-- package-lock.json
+
 ```
 
 ## 5. Prerequisites
