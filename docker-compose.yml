@@ -1,0 +1,24 @@
+
+services:
+  database:
+    image: postgres:17-alpine
+    container_name: wiremit-database
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wiremit
+      POSTGRES_USER: wiremit_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-wiremit_local_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - wiremit_postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wiremit_user -d wiremit"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  wiremit_postgres_data:
